@@ -1,6 +1,6 @@
 [project]
 name = "tva-costmodel"
-version = "0.1.0"
+version = "0.1.1"
 description = "Terensis cost-model schema and evaluation engine (pure: no database, no network)"
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2.7"]

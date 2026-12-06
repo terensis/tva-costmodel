@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 
 import pytest
+from pydantic import ValidationError
 
 from tva_costmodel.engine import (
     ModelError,
@@ -163,3 +164,9 @@ def test_view_reports_percentages_and_series_since():
     assert s["justified_pct"] == 5.68 and s["ask_pct"] == 10.0 and s["unexplained_pct"] == 4.32
     wheat = next(x for x in out["series"] if x["ref"] == "futures:milling_wheat")
     assert wheat["points"] == [["2026-11-02", 228.25]]
+
+
+def test_tolerance_fits_slow_series_but_catches_typos():
+    assert Component(id="lci", label="Labour", share=1.0, benchmark="macro:X", tolerance_days=180).tolerance_days == 180
+    with pytest.raises(ValidationError):
+        Component(id="lci", label="Labour", share=1.0, benchmark="macro:X", tolerance_days=1800)
