@@ -12,4 +12,4 @@ for the new period. The justified change is the sum over components of ``share x
 The package holds no data and makes no call: whoever runs it supplies the prices.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

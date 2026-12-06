@@ -74,7 +74,14 @@ class Component(_Strict):
         description="Convert the benchmark to this currency at each price date first",
     )
     fixed_change: float | None = Field(None, description="Manual relative change of the component cost, 0.03 = +3%")
-    tolerance_days: int = Field(10, ge=0, le=120, description="How stale a price may be on the day it is looked up")
+    tolerance_days: int = Field(
+        10,
+        ge=0,
+        le=1100,
+        description="How stale a price may be on the day it is looked up. Set it from how late the series is "
+        "published: a quarterly index public 80 days after its quarter can be about 171 days old before the next "
+        "value appears; an annual one about three years. The cap only catches typos.",
+    )
     assumed: bool = Field(
         False,
         description="The share or the change is an assumption, not a stated or measured figure",
